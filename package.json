@@ -1,0 +1,11 @@
+{
+  "name": "same-sparks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two words, one firework. Each can be read from only one place in the sky.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 2027",
+    "test": "node --test"
+  }
+}

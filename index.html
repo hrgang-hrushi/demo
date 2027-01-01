@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Same Sparks</title>
+  <meta name="description" content="Two words, one firework. Each word can be read from only one place in the sky.">
+  <meta name="theme-color" content="#080e4d">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23101c7a'/><g stroke='%23ffb81c' stroke-width='3' stroke-linecap='round'><path d='M16 5v6M16 21v6M5 16h6M21 16h6'/><path stroke='%23ff4d68' d='m8 8 4 4M20 20l4 4M24 8l-4 4M12 20l-4 4'/></g></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-stage="compose">
+  <canvas id="sky" tabindex="0" aria-label="A firework you can walk around. Drag, or use the arrow keys."></canvas>
+
+  <main id="compose" class="compose">
+    <h1>Same Sparks</h1>
+    <form id="box" class="box" novalidate autocomplete="off">
+      <p class="pitch">Write two words. One firework will spell both, and each can be read from only one place in the sky.</p>
+      <div class="field">
+        <label for="leave">Leaving in 2026</label>
+        <input id="leave" name="leave" maxlength="16" placeholder="Doubt" autocapitalize="characters" spellcheck="false" enterkeyhint="next" aria-describedby="problem">
+      </div>
+      <div class="field">
+        <label for="keep">Keeping for 2027</label>
+        <input id="keep" name="keep" maxlength="16" placeholder="Nerve" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-describedby="problem">
+      </div>
+      <p id="problem" class="problem" role="alert"></p>
+      <button id="strike" class="strike" type="submit">
+        <span class="strike-text">Strike the match</span>
+        <svg class="match" viewBox="0 0 120 24" aria-hidden="true">
+          <rect x="0" y="9" width="98" height="6" rx="1" fill="#f6d9a0"/>
+          <rect x="0" y="13" width="98" height="2" fill="#c99a53"/>
+          <ellipse cx="102" cy="12" rx="12" ry="7.5" fill="#ff4d68"/>
+          <ellipse cx="99" cy="9.5" rx="5" ry="2" fill="#ff9aa9"/>
+        </svg>
+      </button>
+    </form>
+  </main>
+
+  <section id="gift" class="gift" hidden>
+    <h1>Somebody stopped a firework for you</h1>
+    <p>Two words are hidden in it. Each can be read from only one place, so you will have to walk around. Turn your sound on: it comes into tune as you get close.</p>
+    <button id="open" class="primary" type="button">Go and look</button>
+  </section>
+
+  <div id="hud" class="hud" hidden>
+    <div class="top">
+      <output id="clock" class="clock" aria-label="Time in the scene"></output>
+    </div>
+    <div class="bottom">
+      <p id="caption" class="caption" aria-live="polite"></p>
+      <div id="tools" class="tools">
+        <div class="plan" role="group" aria-label="Where you are standing">
+          <svg viewBox="-50 -50 100 100" aria-hidden="true">
+            <circle r="36" class="path"/>
+            <path class="burst" d="M0-9V-4M0 4V9M-9 0H-4M4 0H9M-6-6l3 3M3 3l3 3M6-6 3-3M-3 3l-3 3"/>
+            <circle id="you" r="6" class="you"/>
+          </svg>
+          <button type="button" class="spot spot-a" data-spot="a" hidden></button>
+          <button type="button" class="spot spot-b" data-spot="b" hidden></button>
+          <button type="button" class="spot spot-top" data-spot="top" hidden></button>
+        </div>
+        <label class="wind">
+          <span>Wind time back</span>
+          <input id="wind" type="range" min="0" max="1" step="0.001" value="1">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="release" class="primary" type="button">Let midnight happen</button>
+        <button id="send" type="button">Send it</button>
+        <button id="again" type="button">New words</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="mute" class="mute" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>
+      <path class="waves" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path class="cross" d="m15.5 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="sr">Mute sound</span>
+  </button>
+
+  <p id="broken" class="broken" hidden>Same Sparks needs WebGL 2 to draw the sky. Update your browser, or turn on hardware acceleration, then reload.</p>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
